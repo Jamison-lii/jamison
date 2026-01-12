@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER | Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --bg-color: #050505;
+            --text-main: #f0f0f0;
+            --text-muted: #888888;
+            --border-color: rgba(255,255,255,0.1);
+            --glass-bg: rgba(0,0,0,0.5);
+            --stroke-color: rgba(255,255,255,0.2);
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-in-out: cubic-bezier(0.86, 0, 0.07, 1);
+            --card-shadow: none;
+            --pill-bg: var(--glass-bg);
+        }
+
+        /* --- LIGHT MODE OVERRIDES --- */
+        body.light-mode {
+            --bg-color: #fafafa;
+            --text-main: #000000;
+            --text-muted: #3f3f46;
+            --border-color: rgba(0,0,0,0.2);
+            --glass-bg: rgba(255,255,255,0.8);
+            --stroke-color: rgba(0,0,0,0.2);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --pill-bg: #ffffff;
+        }
+
+        /* --- BASE SETTINGS --- */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* --- UI UTILS --- */
+        .section-label {
+            position: absolute; top: 1.5rem; left: 1.5rem; z-index: 20;
+            font-family: 'Space Grotesk', monospace; font-size: 10px;
+            letter-spacing: 0.1em; color: var(--text-muted); border: 1px solid var(--border-color);
+            padding: 4px 8px; border-radius: 4px; text-transform: uppercase;
+            background: var(--glass-bg); backdrop-filter: blur(4px);
+            transition: all 0.5s ease;
+        }
+
+        /* --- FX: NOISE --- */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 90; opacity: 0.04;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* --- FX: PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--bg-color); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            flex-direction: column;
+            transition: transform 1s var(--ease-in-out);
+        }
+        #preloader.loaded { transform: translateY(-100%); }
+        .loader-bar { width: 200px; height: 1px; background: var(--border-color); margin-top: 20px; position: relative; overflow: hidden; }
+        .loader-progress { position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: var(--text-main); transition: width 0.1s linear; }
+
+        /* --- FX: CURSOR --- */
+        .cursor-dot {
+            position: fixed; top: 0; left: 0; width: 6px; height: 6px;
+            background: var(--text-main); border-radius: 50%; transform: translate(-50%, -50%); z-index: 9999; pointer-events: none;
+            transition: background 0.5s ease;
+        }
+        .cursor-circle {
+            position: fixed; top: 0; left: 0; width: 40px; height: 40px;
+            border: 1px solid var(--border-color); border-radius: 50%;
+            transform: translate(-50%, -50%); z-index: 9998; pointer-events: none;
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.5s;
+        }
+        .cursor-circle.hovered { width: 80px; height: 80px; background-color: var(--border-color); border-color: transparent; backdrop-filter: blur(2px); }
+
+        /* --- FX: COLOR TRAIL --- */
+        .trail-img {
+            position: fixed; pointer-events: none; width: 140px; height: 180px;
+            object-fit: cover; z-index: 50; opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            animation: trailAnim 0.8s forwards;
+            border-radius: 6px;
+        }
+        @keyframes trailAnim {
+            0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.8) rotate(var(--r)); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(var(--r)); }
+        }
+
+        /* --- ANIMATION PRIMITIVES --- */
+        .reveal-item, .hero-anim { opacity: 0; transition: all 1.2s var(--ease-out); }
+        .reveal-item.fade-up, .hero-anim.fade-up { transform: translateY(60px); }
+        .reveal-item.fade-up.active, .hero-anim.fade-up.active { opacity: 1; transform: translateY(0); }
+        .reveal-item.fade-scale, .hero-anim.fade-scale { transform: scale(0.95); filter: blur(10px); }
+        .reveal-item.fade-scale.active, .hero-anim.fade-scale.active { opacity: 1; transform: scale(1); filter: blur(0); }
+
+        .img-zoom-bw {
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+            filter: grayscale(100%);
+        }
+        .group:hover .img-zoom-bw { transform: scale(1.1); filter: grayscale(0%); }
+
+        /* Marquee */
+        .marquee-track { display: flex; gap: 4rem; animation: marquee 20s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .marquee-item {
+            font-size: 8rem; font-weight: 600;
+            -webkit-text-stroke: 1px var(--stroke-color);
+            color: transparent; transition: all 0.5s; font-family: 'Space Grotesk';
+        }
+        .marquee-container:hover .marquee-item { color: var(--text-main); -webkit-text-stroke: 1px transparent; }
+
+        /* Layout */
+        .main-content { position: relative; z-index: 10; background-color: var(--bg-color); margin-bottom: 40vh; box-shadow: 0 50px 50px #000; transition: background-color 0.5s ease; }
+        .footer-fixed { position: fixed; bottom: 0; left: 0; width: 100%; height: 40vh; z-index: 1; display: flex; align-items: center; justify-content: center; }
+
+        /* Tilt */
+        .tilt-card { transform-style: preserve-3d; transition: transform 0.1s; }
+        .tilt-inner { transform: translateZ(40px); }
+        
+        .magnetic-content { transition: transform 0.1s linear; position: relative; z-index: 2; will-change: transform; }
+        .video-expand-wrapper {
+            width: 70%; margin: 0 auto; height: 70vh;
+            border-radius: 20px; overflow: hidden; position: relative;
+            transition: width 0.1s linear, border-radius 0.1s linear;
+        }
+
+        .accordion-item { flex: 1; position: relative; overflow: hidden; transition: flex 0.8s var(--ease-out); border-radius: 12px; filter: grayscale(100%); }
+        .accordion-item:hover { flex: 3; filter: grayscale(0%); }
+        .accordion-text { position: absolute; bottom: 2rem; left: 2rem; opacity: 0; transform: translateY(20px); transition: all 0.5s 0.2s; white-space: nowrap; }
+        .accordion-item:hover .accordion-text { opacity: 1; transform: translateY(0); }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
