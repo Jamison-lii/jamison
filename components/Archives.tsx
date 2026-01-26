@@ -21,20 +21,20 @@ const Archives: React.FC = () => {
       </div>
       <div className="accordion-container flex flex-col md:flex-row gap-4 h-[70vh]">
         <ArchiveItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp" 
-          title="Structure" 
+          src="../frontpick.jpg" 
+          title="Picture of me" 
         />
         <ArchiveItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp" 
-          title="Robotics" 
+          src="../presentation.jpg" 
+          title="Presenting at work" 
         />
         <ArchiveItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp" 
-          title="Network" 
+          src="../stares.jpg" 
+          title="Coding at night" 
         />
         <ArchiveItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" 
-          title="Orbit" 
+          src="../me.jpg" 
+          title="Reflecting on myself" 
         />
       </div>
     </section>

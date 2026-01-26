@@ -21,9 +21,9 @@ const Hero: React.FC<HeroProps> = ({ isLoaded, mousePos }) => {
   }, [isLoaded]);
 
   const skills = [
-    'UI/UX DESIGN',
-    'FIGMA',
-    'FRAMER',
+    'React',
+    'Next.js',
+    'Nodejs',
     'AURA.BUILD',
     'LOVABLE',
     'HTML/CSS',
@@ -38,13 +38,13 @@ const Hero: React.FC<HeroProps> = ({ isLoaded, mousePos }) => {
 
       <div className="section-label">[ 00. PROFILE ]</div>
 
-      <div className="relative  xl:ml-[-1200px] lg:ml-[-1000px] md:ml-[-800px] ls:ml-[-700px] max-sm:ml-[-400px] z-10 w-full max-w-6xl px-6 mx-auto grid lg:grid-cols-[auto_1fr] gap-10 lg:gap-24 items-center">
+      <div className="relative  xl:ml-[-1250px] lg:ml-[-1000px] md:ml-[-800px] ls:ml-[-700px] max-sm:ml-[-400px] z-10 w-full max-w-6xl px-6 mx-auto grid lg:grid-cols-[auto_1fr] gap-10 lg:gap-24 items-center">
         {/* Profile Image */}
         <div className="order-1 lg:order-none flex justify-center lg:justify-start">
           <div className="hero-anim fade-scale w-32 h-32 sm:w-40 sm:h-40 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full border border-[var(--border-color)] p-1 relative group profile-wrapper transition-shadow duration-500">
             <div className="w-full h-full rounded-full overflow-hidden bg-[var(--glass-bg)] relative z-10">
               <img
-                src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg"
+                src="../jamison.jfif"
                 alt="Profile"
                 className="w-full h-full object-cover img-zoom-bw"
               />
@@ -59,10 +59,10 @@ const Hero: React.FC<HeroProps> = ({ isLoaded, mousePos }) => {
           </h1>
 
           <p className="hero-anim fade-up text-base sm:text-lg text-[var(--text-muted)] leading-relaxed mb-10 max-w-prose mx-auto lg:mx-0">
-            I am Himanshu Sharma, a Creative Developer & UI/UX Designer
-            specializing in high-end interactions and motion-centric web
-            experiences. I bridge the gap between design and engineering using
-            Figma, Framer, and AI tools like Aura and Lovable.
+            I am Jamison Lii, a Creative Developer & Ai enthusiast
+            specializing in frontend web development and interactions 
+            . I bridge the gap between creativity and engineering using
+            React, Nextjs, and AI tools like Aura and Lovable.
           </p>
 
           <div className="hero-anim fade-up flex flex-wrap justify-center sm:justify-start gap-2">

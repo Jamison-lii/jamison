@@ -26,10 +26,10 @@ const About: React.FC = () => {
         </h2>
         <div className="space-y-6 text-[var(--text-muted)] text-lg leading-relaxed max-w-2xl">
           <p className="reveal-item fade-up">
-            Beyond the code, I focus on the feeling of the interface. Every micro-interaction is an opportunity to delight the user.
+            Beyond the code, I focus on the feeling of the interface. I also take advantage of Ai tools to speed up my workflow.
           </p>
           <p className="reveal-item fade-up">
-            Based in India, working globally with forward-thinking brands.
+            Based in Cameroon, working globally with forward-thinking brands.
           </p>
         </div>
       </div>

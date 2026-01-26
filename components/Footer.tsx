@@ -9,7 +9,7 @@ const Footer: React.FC = () => {
           DEV.ELOPER
         </h2>
         <div className="mt-12 text-[var(--text-muted)] text-xs uppercase tracking-widest">
-          © 2025 HIMANSHU SHARMA. ALL RIGHTS RESERVED.
+          © 2025 JAMISON LII. ALL RIGHTS RESERVED.
         </div>
       </div>
     </footer>

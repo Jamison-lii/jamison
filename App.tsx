@@ -75,7 +75,7 @@ const App: React.FC = () => {
         <section className="   h-[80vh] bg-[var(--bg-color)] relative border-t border-[var(--border-color)] flex items-center justify-center overflow-hidden transition-colors duration-500">
           <div className="section-label">[ 08. PARTICLE SYSTEM ]</div>
           <ParticleCanvas id="network-canvas" mousePos={mousePos} />
-          <div className="ml-[-900px] xl:ml-[-1200px] lg:ml-[-1000px] md:ml-[-800px] ls:ml-[-700px] max-sm:ml-[-400px] relative z-10 text-center pointer-events-none">
+          <div className="ml-[-900px] xl:ml-[-1500px] lg:ml-[-1000px] md:ml-[-800px] ls:ml-[-700px] max-sm:ml-[-400px] relative z-10 text-center pointer-events-none">
             <h2 className="text-6xl md:text-8xl font-display font-semibold tracking-tighter mb-6 text-[var(--text-main)]">Connect</h2>
             <a 
               href="mailto:himang04sharma@gmail.com" 

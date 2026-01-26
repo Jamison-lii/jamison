@@ -1,6 +1,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Box } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const WorkItem: React.FC<{ 
   src: string; 
@@ -68,40 +69,52 @@ const WorkGrid: React.FC = () => {
     <section id="work" className="py-32 px-6 md:px-12 bg-[var(--bg-color)] border-t border-[var(--border-color)] relative transition-colors duration-500">
       <div className="section-label">[ 01. SELECTED WORKS ]</div>
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <a href="https://clocutz.vercel.app/" target="_blank" rel="noopener noreferrer">
         <WorkItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" 
-          title="Fluidity" 
-          subtitle="Cinematic Focus" 
+          src="../cutz1.png" 
+          title="Clocutz website" 
+          subtitle="A website for clocutz barber shop" 
         />
+        </a>
+       <a href="https://hirehub-rust-one.vercel.app/">
         <WorkItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" 
-          title="Depth" 
-          subtitle="Lag Effect" 
+          src="../hirehub.png" 
+          title="Hirehub" 
+          subtitle="Build a resume with ease" 
           mt={true}
         />
+        </a>
+        <a href="https://wishly-one.vercel.app/" target="_blank" rel="noopener noreferrer">
         <WorkItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg" 
-          title="Perspective" 
-          subtitle="Interactive 3D" 
+          src="../wishly.png" 
+          title="Wishly" 
+          subtitle="Create cards to celebrate special moments" 
           isTilt={true}
         />
+        </a>
+        <a href="https://co-cart-nine.vercel.app/">
         <WorkItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp" 
-          title="Neon" 
-          subtitle="WebGL Experiment" 
+          src="../cocart.png" 
+          title="Co-Cart" 
+          subtitle="Pool your money with others and benefit off bulk discounts" 
           mt={true}
         />
+        </a>
+        <a href="https://virtualr-jet.vercel.app/">
         <WorkItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp" 
-          title="Structure" 
-          subtitle="Brutalism" 
+          src="../virtualr.png" 
+          title="Virtualr" 
+          subtitle="A virtual reality tool site for dev's " 
         />
+        </a>
+        <a href="https://hustlers-conf.vercel.app/">
         <WorkItem 
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" 
-          title="Ethereal" 
-          subtitle="Shader Art" 
+          src="../Hustle.png" 
+          title="Hustle" 
+          subtitle="A job finder platform for hustlers" 
           mt={true}
         />
+        </a>
       </div>
     </section>
   );
