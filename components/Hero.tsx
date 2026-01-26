@@ -24,9 +24,9 @@ const Hero: React.FC<HeroProps> = ({ isLoaded, mousePos }) => {
     'React',
     'Next.js',
     'Nodejs',
-    'AURA.BUILD',
+    'Typescript',
     'LOVABLE',
-    'HTML/CSS',
+    'Github',
   ];
 
   return (
@@ -44,7 +44,7 @@ const Hero: React.FC<HeroProps> = ({ isLoaded, mousePos }) => {
           <div className="hero-anim fade-scale w-32 h-32 sm:w-40 sm:h-40 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full border border-[var(--border-color)] p-1 relative group profile-wrapper transition-shadow duration-500">
             <div className="w-full h-full rounded-full overflow-hidden bg-[var(--glass-bg)] relative z-10">
               <img
-                src="../jamison.jfif"
+                src="../profile.png"
                 alt="Profile"
                 className="w-full h-full object-cover img-zoom-bw"
               />

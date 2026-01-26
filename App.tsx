@@ -77,12 +77,25 @@ const App: React.FC = () => {
           <ParticleCanvas id="network-canvas" mousePos={mousePos} />
           <div className="ml-[-900px] xl:ml-[-1500px] lg:ml-[-1000px] md:ml-[-800px] ls:ml-[-700px] max-sm:ml-[-400px] relative z-10 text-center pointer-events-none">
             <h2 className="text-6xl md:text-8xl font-display font-semibold tracking-tighter mb-6 text-[var(--text-main)]">Connect</h2>
-            <a 
-              href="mailto:himang04sharma@gmail.com" 
-              className="inline-block pointer-events-auto bg-[var(--text-main)] text-[var(--bg-color)] px-8 py-4 rounded-full font-semibold hover:scale-110 transition-transform duration-300 hoverable"
-            >
-              Start Project
-            </a>
+          <div className="flex flex-wrap gap-4 justify-center">
+  {/* Email */}
+  <a 
+    href="mailto:jamisonlii56@gmail.com?subject=New Project Inquiry"
+    className="inline-block pointer-events-auto bg-[var(--text-main)] text-[var(--bg-color)] px-8 py-4 rounded-full font-semibold hover:scale-110 transition-transform duration-300 hoverable"
+  >
+    Start Project (Email)
+  </a>
+
+  {/* WhatsApp */}
+  <a 
+    href="https://wa.me/237695425977?text=Hi%20I%20want%20to%20start%20a%20project%20with%20you"
+    target="_blank"
+    className="inline-block pointer-events-auto border border-[var(--border-color)] text-[var(--text-main)] px-8 py-4 rounded-full font-semibold hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-all duration-300 hoverable"
+  >
+    WhatsApp
+  </a>
+</div>
+
           </div>
         </section>
       </main>
