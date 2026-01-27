@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import ParticleCanvas from './ParticleCanvas';
+import './hero1.css';
 
 interface HeroProps {
   isLoaded: boolean;
@@ -27,6 +28,7 @@ const Hero: React.FC<HeroProps> = ({ isLoaded, mousePos }) => {
     'Typescript',
     'LOVABLE',
     'Github',
+    'Video editing',
   ];
 
   return (
@@ -34,11 +36,12 @@ const Hero: React.FC<HeroProps> = ({ isLoaded, mousePos }) => {
       ref={containerRef}
       className="relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden bg-[var(--bg-color)] transition-colors duration-500"
     >
-      <ParticleCanvas id="hero-canvas" mousePos={mousePos} />
+     { <ParticleCanvas id="hero-canvas" mousePos={mousePos} />}
 
       <div className="section-label">[ 00. PROFILE ]</div>
 
-      <div className="relative  xl:ml-[-1250px] lg:ml-[-1000px] md:ml-[-800px] ls:ml-[-700px] max-sm:ml-[-400px] z-10 w-full max-w-6xl px-6 mx-auto grid lg:grid-cols-[auto_1fr] gap-10 lg:gap-24 items-center">
+      <div className=" relative z-10 w-full max-w-6xl px-6 mx-auto grid lg:grid-cols-[auto_1fr] gap-10 lg:gap-24 items-center">
+
         {/* Profile Image */}
         <div className="order-1 lg:order-none flex justify-center lg:justify-start">
           <div className="hero-anim fade-scale w-32 h-32 sm:w-40 sm:h-40 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full border border-[var(--border-color)] p-1 relative group profile-wrapper transition-shadow duration-500">
@@ -69,7 +72,7 @@ const Hero: React.FC<HeroProps> = ({ isLoaded, mousePos }) => {
             {skills.map((skill) => (
               <div
                 key={skill}
-                className="skill-pill hoverable px-3 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] text-[9px] tracking-widest text-[var(--text-muted)] uppercase hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-colors duration-300 cursor-default"
+                className="skill-pill  hoverable px-3 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] text-[9px] tracking-widest text-[var(--text-muted)] uppercase hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-colors duration-300 cursor-default"
               >
                 [{skill}]
               </div>
