@@ -43,7 +43,7 @@ const About: React.FC = () => {
 
       <div className="reveal-item fade-up mt-12 flex flex-wrap justify-center gap-4">
   <a
-    href="https://github.com/yourusername"
+    href="https://github.com/Jamison-lii"
     target="_blank"
     rel="noopener noreferrer"
     className="hoverable p-3 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-all duration-300"
@@ -52,7 +52,7 @@ const About: React.FC = () => {
   </a>
 
   <a
-    href="https://twitter.com/yourusername"
+    href="https://x.com/Jamison_Lii"
     target="_blank"
     rel="noopener noreferrer"
     className="hoverable p-3 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-all duration-300"
@@ -61,7 +61,7 @@ const About: React.FC = () => {
   </a>
 
   <a
-    href="https://linkedin.com/in/yourusername"
+    href="www.linkedin.com/in/jamison-lii-148ab53a2"
     target="_blank"
     rel="noopener noreferrer"
     className="hoverable p-3 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-all duration-300"
@@ -70,7 +70,7 @@ const About: React.FC = () => {
   </a>
 
   <a
-    href="https://youtube.com/@yourusername"
+    href="https://youtube.com/@jamisonlii"
     target="_blank"
     rel="noopener noreferrer"
     className="hoverable p-3 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-all duration-300"
@@ -79,7 +79,7 @@ const About: React.FC = () => {
   </a>
 
   <a
-    href="https://instagram.com/yourusername"
+    href="https://instagram.com/jamison.lii"
     target="_blank"
     rel="noopener noreferrer"
     className="hoverable p-3 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-all duration-300"
@@ -88,7 +88,7 @@ const About: React.FC = () => {
   </a>
 
   <a
-    href="https://facebook.com/yourusername"
+    href="https://facebook.com/jamison.lii"
     target="_blank"
     rel="noopener noreferrer"
     className="hoverable p-3 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] text-[var(--text-muted)] hover:bg-[var(--text-main)] hover:text-[var(--bg-color)] transition-all duration-300"
